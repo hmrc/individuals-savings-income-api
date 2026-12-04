@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@ package v2.createAmendSavings
 import api.config.AppConfig
 import api.controllers.validators.Validator
 import play.api.libs.json.JsValue
-import v2.createAmendSavings.def1.Def1_CreateAmendSavingsValidator
 import v2.createAmendSavings.model.request.CreateAmendSavingsRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -28,6 +27,6 @@ import javax.inject.{Inject, Singleton}
 class CreateAmendSavingsValidatorFactory @Inject() (appConfig: AppConfig) {
 
   def validator(nino: String, taxYear: String, body: JsValue): Validator[CreateAmendSavingsRequestData] =
-    new Def1_CreateAmendSavingsValidator(nino, taxYear, body)(appConfig)
+    new CreateAmendSavingsValidator(nino, taxYear, body)(appConfig)
 
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,7 +20,6 @@ import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}
-import v2.createAmendUkSavingsAnnualSummary.def1.Def1_CreateAmendUkSavingsAnnualSummaryValidator
 import v2.createAmendUkSavingsAnnualSummary.model.request.CreateAmendUkSavingsAnnualSummaryRequestData
 
 class CreateAmendUkSavingsAnnualSummaryValidatorFactorySpec extends UnitSpec with MockAppConfig {
@@ -40,12 +39,12 @@ class CreateAmendUkSavingsAnnualSummaryValidatorFactorySpec extends UnitSpec wit
 
   val validatorFactory = new CreateAmendUkSavingsAnnualSummaryValidatorFactory(mockAppConfig)
 
-  "validator()" when {
-    "given any tax year" should {
-      "return the Validator for schema definition 1" in {
+  "running a validation" should {
+    "return the parsed domain object" when {
+      "given a valid request" in {
         val result: Validator[CreateAmendUkSavingsAnnualSummaryRequestData] =
           validatorFactory.validator(validNino, validTaxYear, validSavingsAccountId, validMtdRequestBodyJson)
-        result shouldBe a[Def1_CreateAmendUkSavingsAnnualSummaryValidator]
+        result shouldBe a[CreateAmendUkSavingsAnnualSummaryValidator]
       }
 
     }

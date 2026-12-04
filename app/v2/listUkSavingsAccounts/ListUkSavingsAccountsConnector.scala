@@ -36,14 +36,11 @@ class ListUkSavingsAccountsConnector @Inject() (val http: HttpClientV2, val appC
       ec: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[ListUkSavingsAccountsResponse]] = {
 
-    import request.*
-    import schema.*
-
     val nino: String                            = request.nino.nino
     val incomeSourceTypeParam: (String, String) = "incomeSourceType" -> "09"
 
     get(
-      HipUri[DownstreamResp](s"itsd/income-sources/v2/$nino"),
+      HipUri[ListUkSavingsAccountsResponse](s"itsd/income-sources/v2/$nino"),
       request.savingsAccountId
         .fold(Seq(incomeSourceTypeParam))(savingsId => Seq(incomeSourceTypeParam, "incomeSourceId" -> savingsId.toString))
     )

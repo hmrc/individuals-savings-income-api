@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,12 +17,5 @@
 package v2.createAmendSavings.model.request
 
 import api.models.domain.{Nino, TaxYear}
-import v2.createAmendSavings.CreateAmendSavingsSchema
 
-trait CreateAmendSavingsRequestData {
-  def nino: Nino
-  def taxYear: TaxYear
-  def body: CreateAmendSavingsRequestBody
-
-  val schema: CreateAmendSavingsSchema
-}
+case class CreateAmendSavingsRequestData(nino: Nino, taxYear: TaxYear, body: CreateAmendSavingsRequestBody)

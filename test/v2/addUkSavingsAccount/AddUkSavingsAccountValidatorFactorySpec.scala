@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@ package v2.addUkSavingsAccount
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v2.addUkSavingsAccount.def1.Def1_AddUkSavingsAccountValidator
 import v2.addUkSavingsAccount.model.request.AddUkSavingsAccountRequestData
 
 class AddUkSavingsAccountValidatorFactorySpec extends UnitSpec {
@@ -35,13 +34,13 @@ class AddUkSavingsAccountValidatorFactorySpec extends UnitSpec {
 
   private val validatorFactory = new AddUkSavingsAccountValidatorFactory()
 
-  "validator()" when {
-    "given any tax year" should {
-      "return the Validator for schema definition 1" in {
+  "running a validation" should {
+    "return the parsed domain object" when {
+      "given a valid request" in {
         val requestBody = validRequestBodyJson
         val result: Validator[AddUkSavingsAccountRequestData] =
           validatorFactory.validator(validNino, requestBody)
-        result shouldBe a[Def1_AddUkSavingsAccountValidator]
+        result shouldBe a[AddUkSavingsAccountValidator]
       }
     }
   }

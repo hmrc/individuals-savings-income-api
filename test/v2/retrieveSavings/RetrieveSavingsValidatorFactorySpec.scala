@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@ package v2.retrieveSavings
 import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
-import v2.retrieveSavings.def1.Def1_RetrieveSavingsValidator
 import v2.retrieveSavings.model.request.RetrieveSavingsRequestData
 
 class RetrieveSavingsValidatorFactorySpec extends UnitSpec with MockAppConfig {
@@ -27,15 +26,15 @@ class RetrieveSavingsValidatorFactorySpec extends UnitSpec with MockAppConfig {
   private val validTaxYear = "2020-21"
   val validatorFactory     = new RetrieveSavingsValidatorFactory(mockAppConfig)
 
-  "validator()" when {
+  "running a validation" should {
 
-    "given any request with a valid tax year" should {
-      "return the Validator for schema definition 1" in {
+    "return the parsed domain object" when {
+      "given a valid request" in {
 
         val result: Validator[RetrieveSavingsRequestData] =
           validatorFactory.validator(validNino, validTaxYear)
 
-        result shouldBe a[Def1_RetrieveSavingsValidator]
+        result shouldBe a[RetrieveSavingsValidator]
       }
     }
 

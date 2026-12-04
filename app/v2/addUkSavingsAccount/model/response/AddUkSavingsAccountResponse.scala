@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,16 +16,14 @@
 
 package v2.addUkSavingsAccount.model.response
 
-import api.utils.JsonWritesUtil
 import play.api.libs.json.*
-import v2.addUkSavingsAccount.def1.model.response.Def1_AddUkSavingsAccountResponse
 
-trait AddUkSavingsAccountResponse
+case class AddUkSavingsAccountResponse(savingsAccountId: String)
 
-object AddUkSavingsAccountResponse extends JsonWritesUtil {
+object AddUkSavingsAccountResponse {
 
-  implicit val writes: OWrites[AddUkSavingsAccountResponse] = writesFrom { case a: Def1_AddUkSavingsAccountResponse =>
-    Json.toJson(a).as[JsObject]
-  }
+  implicit val reads: Reads[AddUkSavingsAccountResponse] = (JsPath \ "incomeSourceId").read[String].map(AddUkSavingsAccountResponse(_))
+
+  implicit val writes: OWrites[AddUkSavingsAccountResponse] = Json.writes[AddUkSavingsAccountResponse]
 
 }

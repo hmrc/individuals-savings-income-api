@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,17 +16,13 @@
 
 package v2.createAmendUkSavingsAnnualSummary.model.request
 
-import api.utils.JsonWritesUtil
-import play.api.libs.json.{JsObject, Json, OWrites}
-import v2.createAmendUkSavingsAnnualSummary.def1.model.request.Def1_DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody
+import play.api.libs.json.{Json, OWrites}
 
-trait DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody
+case class DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody(incomeSourceId: String,
+                                                                  taxedUkInterest: Option[BigDecimal],
+                                                                  untaxedUkInterest: Option[BigDecimal])
 
-object DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody extends JsonWritesUtil {
+object DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody {
 
-  implicit val writes: OWrites[DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody] = writesFrom {
-    case a: Def1_DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody =>
-      Json.toJson(a).as[JsObject]
-  }
-
+  implicit val writes: OWrites[DownstreamCreateAmendUkSavingsAnnualSummaryRequestBody] = Json.writes
 }

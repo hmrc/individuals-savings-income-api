@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@ package v2.retrieveUkSavingsAccountAnnualSummary
 import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
-import v2.retrieveUkSavingsAccountAnnualSummary.def1.Def1_RetrieveUkSavingsAccountAnnualSummaryValidator
 import v2.retrieveUkSavingsAccountAnnualSummary.model.request.RetrieveUkSavingsAccountAnnualSummaryRequestData
 
 class RetrieveUkSavingsAccountValidatorAnnualSummaryFactorySpec extends UnitSpec with MockAppConfig {
@@ -29,15 +28,15 @@ class RetrieveUkSavingsAccountValidatorAnnualSummaryFactorySpec extends UnitSpec
 
   val validator = new RetrieveUkSavingsAccountAnnualSummaryValidatorFactory(mockAppConfig)
 
-  "validator()" when {
+  "running a validation" should {
 
-    "given any request with a valid tax year" should {
-      "return the Validator for schema definition 1" in {
+    "return the parsed domain object" when {
+      "given a valid request" in {
 
         val result: Validator[RetrieveUkSavingsAccountAnnualSummaryRequestData] =
           validator.validator(validNino, validTaxYear, validSavingsAccountId)
 
-        result shouldBe a[Def1_RetrieveUkSavingsAccountAnnualSummaryValidator]
+        result shouldBe a[RetrieveUkSavingsAccountAnnualSummaryValidator]
       }
     }
 

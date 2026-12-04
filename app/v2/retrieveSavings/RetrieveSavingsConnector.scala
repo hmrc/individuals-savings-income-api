@@ -37,12 +37,11 @@ class RetrieveSavingsConnector @Inject() (val http: HttpClientV2, val appConfig:
       correlationId: String): Future[DownstreamOutcome[RetrieveSavingsResponse]] = {
 
     import request.*
-    import schema.*
 
     val downstreamUri = if (taxYear.useTaxYearSpecificApi) {
-      IfsUri[DownstreamResp](s"income-tax/income/savings/${taxYear.asTysDownstream}/$nino")
+      IfsUri[RetrieveSavingsResponse](s"income-tax/income/savings/${taxYear.asTysDownstream}/$nino")
     } else {
-      IfsUri[DownstreamResp](s"income-tax/income/savings/$nino/${taxYear.asMtd}")
+      IfsUri[RetrieveSavingsResponse](s"income-tax/income/savings/$nino/${taxYear.asMtd}")
     }
 
     get(downstreamUri)

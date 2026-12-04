@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,11 +18,5 @@ package v2.listUkSavingsAccounts.model.request
 
 import api.models.domain.Nino
 import models.domain.SavingsAccountId
-import v2.listUkSavingsAccounts.ListUkSavingsAccountsSchema
 
-trait ListUkSavingsAccountsRequestData {
-  def nino: Nino
-  def savingsAccountId: Option[SavingsAccountId]
-
-  val schema: ListUkSavingsAccountsSchema
-}
+case class ListUkSavingsAccountsRequestData(nino: Nino, savingsAccountId: Option[SavingsAccountId])

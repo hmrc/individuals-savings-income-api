@@ -39,10 +39,7 @@ class RetrieveUkSavingsAccountAnnualSummaryConnector @Inject() (val http: HttpCl
     val nino           = request.nino.nino
     val incomeSourceId = request.savingsAccountId
 
-    import request.*
-    import schema.*
-
-    val downstreamUri: DownstreamUri[DownstreamResp] =
+    val downstreamUri: DownstreamUri[RetrieveUkSavingsAccountAnnualSummaryResponse] =
       if (request.taxYear.useTaxYearSpecificApi) {
         IfsUri(s"income-tax/${request.taxYear.asTysDownstream}/$nino/income-source/savings/annual?incomeSourceId=$incomeSourceId")
       } else {

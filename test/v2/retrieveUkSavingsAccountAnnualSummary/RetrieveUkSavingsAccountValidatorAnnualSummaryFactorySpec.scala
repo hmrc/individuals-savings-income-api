@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,10 +28,10 @@ class RetrieveUkSavingsAccountValidatorAnnualSummaryFactorySpec extends UnitSpec
 
   val validator = new RetrieveUkSavingsAccountAnnualSummaryValidatorFactory(mockAppConfig)
 
-  "validator()" when {
+  "running a validation" should {
 
-    "given any request with a valid tax year" should {
-      "return the Validator for schema definition 1" in {
+    "return the parsed domain object" when {
+      "given a valid request" in {
 
         val result: Validator[RetrieveUkSavingsAccountAnnualSummaryRequestData] =
           validator.validator(validNino, validTaxYear, validSavingsAccountId)

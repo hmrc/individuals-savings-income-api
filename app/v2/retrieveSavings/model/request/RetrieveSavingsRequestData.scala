@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,8 +17,5 @@
 package v2.retrieveSavings.model.request
 
 import api.models.domain.{Nino, TaxYear}
-import v2.retrieveSavings.RetrieveSavingsSchema
 
-case class RetrieveSavingsRequestData(nino: Nino, taxYear: TaxYear) {
-  val schema: RetrieveSavingsSchema = RetrieveSavingsSchema
-}
+case class RetrieveSavingsRequestData(nino: Nino, taxYear: TaxYear)

@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,9 +34,9 @@ class AddUkSavingsAccountValidatorFactorySpec extends UnitSpec {
 
   private val validatorFactory = new AddUkSavingsAccountValidatorFactory()
 
-  "validator()" when {
-    "given any tax year" should {
-      "return the Validator for schema definition 1" in {
+  "running a validation" should {
+    "return the parsed domain object" when {
+      "given a valid request" in {
         val requestBody = validRequestBodyJson
         val result: Validator[AddUkSavingsAccountRequestData] =
           validatorFactory.validator(validNino, requestBody)

@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,14 +18,10 @@ package v2.createAmendUkSavingsAnnualSummary.model.request
 
 import api.models.domain.{Nino, TaxYear}
 import models.domain.SavingsAccountId
-import v2.createAmendUkSavingsAnnualSummary.CreateAmendUkSavingsAnnualSummarySchema
 
 case class CreateAmendUkSavingsAnnualSummaryRequestData(
     nino: Nino,
     taxYear: TaxYear,
     savingsAccountId: SavingsAccountId,
     mtdBody: CreateAmendUkSavingsAnnualSummaryRequestBody
-) {
-
-  val schema: CreateAmendUkSavingsAnnualSummarySchema = CreateAmendUkSavingsAnnualSummarySchema
-}
+)

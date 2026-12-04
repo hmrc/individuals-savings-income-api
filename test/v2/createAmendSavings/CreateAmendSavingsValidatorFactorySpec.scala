@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -50,9 +50,9 @@ class CreateAmendSavingsValidatorFactorySpec extends UnitSpec with MockAppConfig
 
   private val validatorFactory = new CreateAmendSavingsValidatorFactory(mockAppConfig)
 
-  "validator()" when {
-    "given any tax year" should {
-      "return the Validator for schema definition 1" in {
+  "running a validation" should {
+    "return the parsed domain object" when {
+      "given a valid request" in {
         val requestBody = validRequestBodyJson
         val result: Validator[CreateAmendSavingsRequestData] =
           validatorFactory.validator(validNino, validTaxYear, requestBody)

@@ -37,9 +37,8 @@ class AddUkSavingsAccountConnector @Inject() (val http: HttpClientV2, val appCon
       correlationId: String): Future[DownstreamOutcome[AddUkSavingsAccountResponse]] = {
 
     import request.*
-    import schema.*
 
-    post(body, HipUri[DownstreamResp](s"itsd/income-sources/$nino"))
+    post(body, HipUri[AddUkSavingsAccountResponse](s"itsd/income-sources/$nino"))
 
   }
 

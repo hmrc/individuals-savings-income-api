@@ -359,6 +359,7 @@ class CreateAmendSavingsControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            assertStandardApiHeaders(response)
           }
         }
 

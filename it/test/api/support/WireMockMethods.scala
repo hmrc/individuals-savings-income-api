@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,9 +26,8 @@ trait WireMockMethods {
 
   def resetAll(): Unit = WireMock.reset()
 
-  def when(method: HTTPMethod, uri: String, queryParams: Map[String, String] = Map.empty, headers: Map[String, String] = Map.empty): Mapping = {
+  def when(method: HTTPMethod, uri: String, queryParams: Map[String, String] = Map.empty, headers: Map[String, String] = Map.empty): Mapping =
     new Mapping(method, uri, queryParams, headers, None)
-  }
 
   class Mapping(method: HTTPMethod, uri: String, queryParams: Map[String, String], headers: Map[String, String], body: Option[String]) {
 
@@ -59,13 +58,19 @@ trait WireMockMethods {
       thenReturnInternal(status, Map.empty, Some(stringBody))
     }
 
-    def thenReturn(status: Int, body: String): StubMapping = {
-      thenReturnInternal(status, Map.empty, Some(body))
+    def thenReturn[T](status: Int, headers: Map[String, String], body: T)(implicit writes: Writes[T]): StubMapping = {
+      val stringBody = writes.writes(body).toString()
+      thenReturnInternal(status, headers, Some(stringBody))
     }
 
-    def thenReturn(status: Int, headers: Map[String, String] = Map.empty): StubMapping = {
+    def thenReturn(status: Int, headers: Map[String, String], body: String): StubMapping =
+      thenReturnInternal(status, headers, Some(body))
+
+    def thenReturn(status: Int, body: String): StubMapping =
+      thenReturnInternal(status, Map.empty, Some(body))
+
+    def thenReturn(status: Int, headers: Map[String, String] = Map.empty): StubMapping =
       thenReturnInternal(status, headers, None)
-    }
 
     private def thenReturnInternal(status: Int, headers: Map[String, String], body: Option[String]): StubMapping = {
       val response = {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,7 +17,10 @@
 package api.routing
 
 import api.config.AppConfig
+import api.controllers.RequestContext.CorrelationIdKey
+import api.controllers.ResultHeaders.withStandardApiHeaders
 import api.models.errors.{InvalidAcceptHeaderError, UnsupportedVersionError}
+import api.utils.IdGenerator
 import play.api.http.*
 import play.api.mvc.*
 import play.api.routing.Router
@@ -31,7 +34,8 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
                                               httpConfiguration: HttpConfiguration,
                                               config: AppConfig,
                                               filters: HttpFilters,
-                                              action: DefaultActionBuilder)
+                                              action: DefaultActionBuilder,
+                                              idGenerator: IdGenerator)
     extends DefaultHttpRequestHandler(
       webCommands = new DefaultWebCommands,
       optDevContext = None,
@@ -41,9 +45,16 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
       filters = filters.filters
     ) {
 
-  private val unsupportedVersionAction = action(Results.NotFound(UnsupportedVersionError.asJson))
+  private val unsupportedVersionAction = errorAction(Results.NotFound(UnsupportedVersionError.asJson))
+  private val invalidAcceptHeaderError = errorAction(Results.NotAcceptable(InvalidAcceptHeaderError.asJson))
 
-  private val invalidAcceptHeaderError = action(Results.NotAcceptable(InvalidAcceptHeaderError.asJson))
+  private def errorAction(result: Result): Action[AnyContent] = action { (request: Request[AnyContent]) =>
+    val correlationId = request.attrs.get(CorrelationIdKey).getOrElse(idGenerator.generateCorrelationId)
+    result.withStandardApiHeaders(correlationId)
+  }
+
+  override def handlerForRequest(request: RequestHeader): (RequestHeader, Handler) =
+    super.handlerForRequest(request.addAttr(CorrelationIdKey, idGenerator.generateCorrelationId))
 
   override def routeRequest(request: RequestHeader): Option[Handler] = {
 
@@ -53,13 +64,10 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
       Versions.getFromRequest(request) match {
         case Left(InvalidHeader)   => Some(invalidAcceptHeaderError)
         case Left(VersionNotFound) => Some(unsupportedVersionAction)
-
         case Right(version) =>
           versionRoutingMap.versionRouter(version) match {
-            case Some(versionRouter) if config.endpointsEnabled(version) =>
-              routeWith(versionRouter)(request)
-            case _ =>
-              Some(unsupportedVersionAction)
+            case Some(versionRouter) if config.endpointsEnabled(version) => routeWith(versionRouter)(request)
+            case _                                                       => Some(unsupportedVersionAction)
           }
       }
 
